@@ -27,10 +27,10 @@ sbt test
     │ └ application.conf           ... environment variables
     └ scala/
         ├ Main.scala               ... Entrypoint
-        ├ graph/                   ... result of loading GraphDB
-        ├ domain/                  ... case classes for conversion to DDL
-        │ └ table/                 ...   for Tables
-        │     └ column/            ...   for Columns
+        ├ domain/
+        │ ├ graph/                 ... result of loading GraphDB
+        │ └ table/                 ... case classes for conversion Tables to DDL
+        │     └ column/            ... case classes for conversion Columns to DDL
         └ utils/                   ... utility classes 
             ├ EdgeUtility.scala    ...   for Edges
             ├ FileUtility.scala    ...   to output SQL
