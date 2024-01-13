@@ -34,4 +34,11 @@ TODO
 
 ## Sequence Diagram
 
-TODO
+```mermaid
+sequenceDiagram
+    Main->>(Vertex|Edge)Query: try to get vertices / edges
+    (Vertex|Edge)Query->>Main: return vertices / edges
+    Main->>(Vertex|Edge)Utility: try to convert DDL and DML from vertices / edges
+    (Vertex|Edge)Utility->>Main: return analysis result for conversion to SQL
+    Main->>FileUtility: try to output SQL
+```
