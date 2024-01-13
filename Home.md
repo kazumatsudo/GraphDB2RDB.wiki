@@ -9,7 +9,24 @@
 
 ## Directory Structure
 
-TODO
+```shell
+/
+├ docker-compose.yml            ... GraphDB for development
+└ src/
+  └ main/
+    ├ resources/
+    │ ├ conf/                   ... access settings to GraphDB
+    │ └ application.conf        ... environment variables
+    └ scala/
+        ├ Main.scala            ... Entrypoint
+        ├ domain/               ... case classes for conversion to DDL
+        │ └ table/              ...   for Tables
+        │     └ column/         ...   for Columns
+        └ utils/                ... utility classes 
+            ├ edge/             ...   for Edges
+            ├ vertex/           ...   for Vertices
+            └ FileUtility.scala ...   to output SQL
+```
 
 ## Class Diagram
 
