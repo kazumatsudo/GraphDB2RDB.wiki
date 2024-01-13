@@ -19,26 +19,52 @@ sbt test
 
 ```shell
 /
-├ docker-compose.yml            ... GraphDB for development
+├ docker-compose.yml               ... GraphDB for development
 └ src/
   └ main/
     ├ resources/
-    │ ├ conf/                   ... access settings to GraphDB
-    │ └ application.conf        ... environment variables
+    │ ├ conf/                      ... access settings to GraphDB
+    │ └ application.conf           ... environment variables
     └ scala/
-        ├ Main.scala            ... Entrypoint
-        ├ domain/               ... case classes for conversion to DDL
-        │ └ table/              ...   for Tables
-        │     └ column/         ...   for Columns
-        └ utils/                ... utility classes 
-            ├ edge/             ...   for Edges
-            ├ vertex/           ...   for Vertices
-            └ FileUtility.scala ...   to output SQL
+        ├ Main.scala               ... Entrypoint
+        ├ graph/                   ... result of loading GraphDB
+        ├ domain/                  ... case classes for conversion to DDL
+        │ └ table/                 ...   for Tables
+        │     └ column/            ...   for Columns
+        └ utils/                   ... utility classes 
+            ├ EdgeUtility.scala    ...   for Edges
+            ├ FileUtility.scala    ...   to output SQL
+            └ VertextUtility.scala ...   for Vertices
 ```
 
 ## Class Diagram
 
 ### domain
+
+#### graph
+
+```mermaid
+classDiagram
+    class GraphEdge {
+        -value: Edge
+        -tableName: TableName
+        -columnNamePrefixProperty: String
+        -columnNamePrefixLabel: String
+        +toDdl(): TableList
+        +toDml(): String
+    }
+
+    class GraphVertex {
+        -value: Vertex
+        -tableName: TableName
+        -columnNamePrefixProperty: String
+        -columnNamePrefixLabel: String
+        +toDdl(): TableList
+        +toDml(): String
+    }
+```
+
+#### table
 
 ```mermaid
 classDiagram
@@ -108,28 +134,13 @@ classDiagram
     class EdgeQuery {
         -g: GraphTraversalSource
         +countAll(): Long
-        +getEdgesList(start: Int, count: Int): Seq[Edge]
-    }
-    class EdgeUtility {
-        -tableName: TableName
-        -columnNamePrefixProperty: String
-        -columnNamePrefixLabel: String
-        +toTableList(edge: Edge): TableList
-        +toSqlSentence(edge: Edge): String
+        +getList(start: Int, count: Int): Seq[GraphEdge]
     }
     class VertexQuery {
         -g: GraphTraversalSource
         +countAll(): Long
-        +getVerticesList(start: Int, count: Int): Seq[Vertex]
+        +getList(start: Int, count: Int): Seq[GraphVertex]
     }
-    class VertexUtility {
-        -tableName: TableName
-        -columnNamePrefixProperty: String
-        -columnNamePrefixLabel: String
-        +toTableList(vertex: Vertex): TableList
-        +toSqlSentence(vertex: Vertex): String
-    }
-
 ```
 
 ## Sequence Diagram
@@ -138,7 +149,7 @@ classDiagram
 sequenceDiagram
     Main->>(Vertex|Edge)Query: try to get vertices / edges
     (Vertex|Edge)Query->>Main: return vertices / edges
-    Main->>(Vertex|Edge)Utility: try to convert DDL and DML from vertices / edges
-    (Vertex|Edge)Utility->>Main: return analysis result for conversion to SQL
+    Main->>Graph(Vertex|Edge): try to convert DDL and DML from vertices / edges
+    Graph(Vertex|Edge)->>Main: return analysis result for conversion to SQL
     Main->>FileUtility: try to output SQL
 ```
