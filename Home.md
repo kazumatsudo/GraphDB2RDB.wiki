@@ -30,7 +30,65 @@
 
 ## Class Diagram
 
-TODO
+### domain
+
+```mermaid
+classDiagram
+    class TableList {
+        -value: Map[TableName, ColumnList]
+        +merge(target: TableList): TableList
+        +toSqlSentence(): String
+    }
+    class TableName {
+        -value: String
+        +toSqlSentence(): String
+    }
+    class ColumnList {
+        -value: Map[ColumnName, ColumnType]
+        +merge(target: ColumnList): ColumnList
+        +toSqlSentence(): String
+    }
+    class ColumnName {
+        -value: String
+        +toSqlSentence(): String
+    }
+    class ColumnType {
+        <<trait>>
+        +merge(a: ColumnType, b: ColumnType): ColumnType
+        +toSqlSentence(): String
+    }
+    class ColumnTypeInt {
+        -value: ColumnLength
+    }
+    class ColumnTypeLong {
+        -value: ColumnLength
+    }
+    class ColumnTypeDouble {
+        -value: ColumnLength
+    }
+    class ColumnTypeString {
+        -value: ColumnLength
+    }
+    class ColumnLength {
+        -value: Int
+        +max(target: ColumnLength): ColumnLength
+        +max(target: Int): ColumnLength
+        +toSqlSentence(): String
+    }
+
+    TableName "1" --* "1" TableList
+    ColumnList "*" --* "1" TableList
+    ColumnName "1" --* "1" ColumnList
+    ColumnType "1" --* "1" ColumnList
+    ColumnLength "0..1" --* "1" ColumnType
+
+    ColumnTypeBoolean ..|> ColumnType
+    ColumnTypeInt ..|> ColumnType
+    ColumnTypeLong ..|> ColumnType
+    ColumnTypeDouble ..|> ColumnType
+    ColumnTypeString ..|> ColumnType
+    ColumnTypeUnknown ..|> ColumnType
+```
 
 ## Sequence Diagram
 
