@@ -53,7 +53,7 @@ classDiagram
         -columnNamePrefixProperty: String
         -columnNamePrefixLabel: String
         +toDdl(): TableList
-        +toDml(): String
+        +toDml(): RecordList
     }
 
     class GraphVertex {
@@ -62,7 +62,7 @@ classDiagram
         -columnNamePrefixProperty: String
         -columnNamePrefixLabel: String
         +toDdl(): TableList
-        +toDml(): String
+        +toDml(): RecordList
     }
 ```
 
@@ -148,13 +148,10 @@ classDiagram
     RecordId "1" --* "1" RecordKey
 ```
 
-### utility
+### infrastructure
 
 ```mermaid
 classDiagram
-    class FileUtility {
-        +outputSql(filename: String, sqlSentence: String): Unit
-    }
     class EdgeQuery {
         -g: GraphTraversalSource
         +countAll(): Long
@@ -164,6 +161,15 @@ classDiagram
         -g: GraphTraversalSource
         +countAll(): Long
         +getList(start: Int, count: Int): Seq[GraphVertex]
+    }
+```
+
+### utility
+
+```mermaid
+classDiagram
+    class FileUtility {
+        +outputSql(filename: String, sqlSentence: String): Unit
     }
 ```
 
