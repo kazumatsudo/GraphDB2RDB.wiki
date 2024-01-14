@@ -31,8 +31,9 @@ sbt test
         │ ├ graph/                 ... result of loading GraphDB
         │ └ table/                 ... case classes for conversion SQL
         │     ├ ddl/               ... case classes for conversion DDL
-        │     │   └ column/
         │     └ dml/               ... case classes for conversion DML
+        ├ infrastructure/          ... get vertices/edges from GraphDB
+        ├ usecase/                 ... some methods to convert SQL from GraphDB
         └ utils/                   ... utility classes 
             ├ EdgeUtility.scala    ...   for Edges
             ├ FileUtility.scala    ...   to output SQL
@@ -161,6 +162,17 @@ classDiagram
         -g: GraphTraversalSource
         +countAll(): Long
         +getList(start: Int, count: Int): Seq[GraphVertex]
+    }
+```
+
+### usecase
+
+```mermaid
+classDiagram
+    class ByExaustiveSearch {
+        -g: GraphTraversalSource
+        -executeWithExceptionHandling(function: => Taple2[TableList, RecordList]): Option[Taple2[TableList, RecordList]]
+        +execute(): Taple2[Option[Taple2[TableList, RecordList]], Option[Taple2[TableList, RecordList]]]
     }
 ```
 
