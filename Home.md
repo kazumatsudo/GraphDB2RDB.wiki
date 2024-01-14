@@ -29,8 +29,10 @@ sbt test
         ├ Main.scala               ... Entrypoint
         ├ domain/
         │ ├ graph/                 ... result of loading GraphDB
-        │ └ table/                 ... case classes for conversion Tables to DDL
-        │     └ column/            ... case classes for conversion Columns to DDL
+        │ └ table/                 ... case classes for conversion SQL
+        │     ├ ddl/               ... case classes for conversion DDL
+        │     │   └ column/
+        │     └ dml/               ... case classes for conversion DML
         └ utils/                   ... utility classes 
             ├ EdgeUtility.scala    ...   for Edges
             ├ FileUtility.scala    ...   to output SQL
@@ -122,6 +124,28 @@ classDiagram
     ColumnTypeDouble ..|> ColumnType
     ColumnTypeString ..|> ColumnType
     ColumnTypeUnknown ..|> ColumnType
+
+    class RecordList {
+        -value: Map[RecordKey, RecordValue]
+        +merge(target: RecordList): RecordList
+        +toSqlSentence(): String
+    }
+    class RecordKey {
+        -value: Tuple2[TableName, RecordId]
+        +toSqlSentence(): String
+    }
+    class RecordId {
+        -value: Any
+    }
+    class RecordValue {
+        -value: Map[String, Any]
+        +toSqlSentence(): (String, String)
+    }
+
+    RecordKey "*" --* "1" RecordList
+    RecordValue "*" --* "1" RecordList
+    TableName "1" --* "1" RecordKey
+    RecordId "1" --* "1" RecordKey
 ```
 
 ### utility
