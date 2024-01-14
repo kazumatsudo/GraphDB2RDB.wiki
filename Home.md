@@ -25,8 +25,8 @@ sbt test
     ├ resources/
     │ ├ conf/                           ... access settings to GraphDB
     │ ├ application.conf                ... environment variables
-    │ ├ using_key_list_file.json        ... environment variables
-    │ └ using_key_list_file_schema.json ... environment variables
+    │ ├ using_key_list_file.json        ... use when analysis method is "using_specific_key_list"
+    │ └ using_key_list_file_schema.json ...   schema for the above
     └ scala/
         ├ Main.scala                    ... Entrypoint
         ├ domain/
