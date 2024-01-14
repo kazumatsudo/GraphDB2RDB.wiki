@@ -19,25 +19,27 @@ sbt test
 
 ```shell
 /
-├ docker-compose.yml               ... GraphDB for development
+├ docker-compose.yml                    ... GraphDB for development
 └ src/
   └ main/
     ├ resources/
-    │ ├ conf/                      ... access settings to GraphDB
-    │ └ application.conf           ... environment variables
+    │ ├ conf/                           ... access settings to GraphDB
+    │ ├ application.conf                ... environment variables
+    │ ├ using_key_list_file.json        ... environment variables
+    │ └ using_key_list_file_schema.json ... environment variables
     └ scala/
-        ├ Main.scala               ... Entrypoint
+        ├ Main.scala                    ... Entrypoint
         ├ domain/
-        │ ├ graph/                 ... result of loading GraphDB
-        │ └ table/                 ... case classes for conversion SQL
-        │     ├ ddl/               ... case classes for conversion DDL
-        │     └ dml/               ... case classes for conversion DML
-        ├ infrastructure/          ... get vertices/edges from GraphDB
-        ├ usecase/                 ... some methods to convert SQL from GraphDB
-        └ utils/                   ... utility classes 
-            ├ EdgeUtility.scala    ...   for Edges
-            ├ FileUtility.scala    ...   to output SQL
-            └ VertextUtility.scala ...   for Vertices
+        │ ├ graph/                      ... result of loading GraphDB
+        │ └ table/                      ... case classes for conversion SQL
+        │     ├ ddl/                    ... case classes for conversion DDL
+        │     └ dml/                    ... case classes for conversion DML
+        ├ infrastructure/               ... get vertices/edges from GraphDB
+        ├ usecase/                      ... some methods to convert SQL from GraphDB
+        └ utils/                        ... utility classes 
+            ├ EdgeUtility.scala         ...   for Edges
+            ├ FileUtility.scala         ...   to output SQL
+            └ VertextUtility.scala      ...   for Vertices
 ```
 
 ## Class Diagram
@@ -62,6 +64,7 @@ classDiagram
         -tableName: TableName
         -columnNamePrefixProperty: String
         -columnNamePrefixLabel: String
+        +id: AnyRef
         +toDdl(): TableList
         +toDml(): RecordList
     }
@@ -156,12 +159,15 @@ classDiagram
     class EdgeQuery {
         -g: GraphTraversalSource
         +countAll(): Long
+        +getInEdgeList(vertex: GraphVertex): Seq[GraphEdge] 
         +getList(start: Int, count: Int): Seq[GraphEdge]
+        +getOutEdgeList(vertex: GraphVertex): Seq[GraphEdge]
     }
     class VertexQuery {
         -g: GraphTraversalSource
         +countAll(): Long
         +getList(start: Int, count: Int): Seq[GraphVertex]
+        +getListByPropertyKey(label: String, key: String, value: Any): Seq[GraphVertex] 
     }
 ```
 
@@ -169,11 +175,41 @@ classDiagram
 
 ```mermaid
 classDiagram
+    class UsecaseBase {
+        <<trait>>
+        -g: GraphTraversalSource
+        -executeWithExceptionHandling(function: => Taple2[TableList, RecordList]): Option[Taple2[TableList, RecordList]]
+        +execute(): Taple2[Option[Taple2[TableList, RecordList]], Option[Taple2[TableList, RecordList]]]
+    }
     class ByExaustiveSearch {
         -g: GraphTraversalSource
         -executeWithExceptionHandling(function: => Taple2[TableList, RecordList]): Option[Taple2[TableList, RecordList]]
         +execute(): Taple2[Option[Taple2[TableList, RecordList]], Option[Taple2[TableList, RecordList]]]
     }
+    class UsingSpecificKeyList {
+        -g: GraphTraversalSource
+        -value: UsingSpecificKeyListRequest
+        -executeWithExceptionHandling(function: => Taple2[TableList, RecordList]): Option[Taple2[TableList, RecordList]]
+        +execute(): Taple2[Option[Taple2[TableList, RecordList]], Option[Taple2[TableList, RecordList]]]
+    }
+    class UsingSpecificKeyListRequest {
+        +value: Seq[UsingSpecificKeyListRequestLabel]
+    }
+    class UsingSpecificKeyListRequestLabel {
+        +label: String
+        +value: Seq[UsingSpecificKeyListRequestKey]
+    }
+    class UsingSpecificKeyListRequestKey {
+        +key: String
+        +value: Seq[Any]
+    }
+
+    UsingSpecificKeyListRequest "1" --* "1" UsingSpecificKeyList
+    UsingSpecificKeyListRequestLabel "*" --* "1" UsingSpecificKeyListRequest
+    UsingSpecificKeyListRequestKey "*" --* "1" UsingSpecificKeyListRequestLabel
+
+    ByExaustiveSearch ..|> UsecaseBase
+    UsingSpecificKeyList ..|> UsecaseBase
 ```
 
 ### utility
@@ -182,6 +218,10 @@ classDiagram
 classDiagram
     class FileUtility {
         +outputSql(filename: String, sqlSentence: String): Unit
+        +readJson(filePath: String): Try[String]
+    }
+    class JsonUtility {
+        +parseForUsingSpecificKeyListRequest(jsonString: String): Try[UsingSpecificKeyListRequest]
     }
 ```
 
