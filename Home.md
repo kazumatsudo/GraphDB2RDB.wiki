@@ -131,7 +131,7 @@ classDiagram
 
     class RecordList {
         -value: Map[RecordKey, RecordValue]
-        +merge(target: RecordList): RecordList
+        +merge(target: RecordList, checkUnique: Boolean): RecordList
         +toSqlSentence(): String
     }
     class RecordKey {
@@ -178,19 +178,18 @@ classDiagram
     class UsecaseBase {
         <<trait>>
         -g: GraphTraversalSource
-        -executeWithExceptionHandling(function: => Taple2[TableList, RecordList]): Option[Taple2[TableList, RecordList]]
-        +execute(): Taple2[Option[Taple2[TableList, RecordList]], Option[Taple2[TableList, RecordList]]]
+        -executeWithExceptionHandling[T](function: => T): Option[T]
+        +execute(checkUnique: Boolean): Taple4[Option[TableList], Option[RecordList], Option[TableList], Option[RecordList]]
     }
     class ByExaustiveSearch {
         -g: GraphTraversalSource
-        -executeWithExceptionHandling(function: => Taple2[TableList, RecordList]): Option[Taple2[TableList, RecordList]]
-        +execute(): Taple2[Option[Taple2[TableList, RecordList]], Option[Taple2[TableList, RecordList]]]
+        -executeWithExceptionHandling[T](function: => T): Option[T]
+        +execute(checkUnique: Boolean): Taple4[Option[TableList], Option[RecordList], Option[TableList], Option[RecordList]]
     }
     class UsingSpecificKeyList {
         -g: GraphTraversalSource
         -value: UsingSpecificKeyListRequest
-        -executeWithExceptionHandling(function: => Taple2[TableList, RecordList]): Option[Taple2[TableList, RecordList]]
-        +execute(): Taple2[Option[Taple2[TableList, RecordList]], Option[Taple2[TableList, RecordList]]]
+        +execute(checkUnique: Boolean): Taple4[Option[TableList], Option[RecordList], Option[TableList], Option[RecordList]]
     }
     class UsingSpecificKeyListRequest {
         +value: Seq[UsingSpecificKeyListRequestLabel]
