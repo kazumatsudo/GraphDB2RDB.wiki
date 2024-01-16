@@ -97,17 +97,48 @@ classDiagram
         +merge(a: ColumnType, b: ColumnType): ColumnType
         +toSqlSentence(): String
     }
+    class ColumnTypeBoolean {
+        -length: ColumnLength
+        +toSqlSentence(): String
+    }
+    class ColumnTypeByte {
+        -length: ColumnLength
+        +toSqlSentence(): String
+    }
+    class ColumnTypeShort {
+        -length: ColumnLength
+        +toSqlSentence(): String
+    }
     class ColumnTypeInt {
-        -value: ColumnLength
+        -length: ColumnLength
+        +toSqlSentence(): String
     }
     class ColumnTypeLong {
-        -value: ColumnLength
+        -length: ColumnLength
+        +toSqlSentence(): String
+    }
+    class ColumnTypeFloat {
+        -length: ColumnLength
+        +toSqlSentence(): String
     }
     class ColumnTypeDouble {
+        -length: ColumnLength
+        +toSqlSentence(): String
+    }
+    class ColumnTypeUUID {
+        +length: ColumnLength
+        +toSqlSentence(): String
+    }
+    class ColumnTypeCharacter {
         -value: ColumnLength
+        +toSqlSentence(): String
     }
     class ColumnTypeString {
         -value: ColumnLength
+        +toSqlSentence(): String
+    }
+    class ColumnTypeUnknown {
+        +toSqlSentence(): String
     }
     class ColumnLength {
         -value: Int
@@ -123,9 +154,14 @@ classDiagram
     ColumnLength "0..1" --* "1" ColumnType
 
     ColumnTypeBoolean ..|> ColumnType
+    ColumnTypeByte ..|> ColumnType
+    ColumnTypeShort ..|> ColumnType
     ColumnTypeInt ..|> ColumnType
     ColumnTypeLong ..|> ColumnType
+    ColumnTypeFloat ..|> ColumnType
     ColumnTypeDouble ..|> ColumnType
+    ColumnTypeUUID ..|> ColumnType
+    ColumnTypeCharacter ..|> ColumnType
     ColumnTypeString ..|> ColumnType
     ColumnTypeUnknown ..|> ColumnType
 
