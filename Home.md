@@ -55,6 +55,7 @@ classDiagram
         -tableName: TableName
         -columnNamePrefixProperty: String
         -columnNamePrefixLabel: String
+        -id: AnyRef
         +toDdl(): TableList
         +toDml(): RecordList
     }
