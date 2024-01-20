@@ -265,7 +265,7 @@ classDiagram
     class FileUtility {
         +readJson(filePath: String): Try[String]
         +writeJson(directoryPath: String, filename: String, jsonString: String): Unit
-        +writeSql(directoryPath: String, filename: String, sqlSentence: String): Unit
+        +writeSql(directoryPath: String, filename: String, sqlSentenceList: => View[String]): Unit
     }
     class JsonUtility {
         +readForUsingSpecificKeyListRequest(jsonString: String): Try[UsingSpecificKeyListRequest]
