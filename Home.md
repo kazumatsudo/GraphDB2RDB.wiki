@@ -81,7 +81,7 @@ classDiagram
     class TableList {
         -value: Map[TableName, ColumnList]
         +merge(target: TableList): TableList
-        +toSqlSentence(): String
+        +toSqlSentence(): View[String]
     }
     class TableName {
         -value: String
@@ -172,7 +172,7 @@ classDiagram
     class RecordList {
         -value: Map[RecordKey, RecordValue]
         +merge(target: RecordList, checkUnique: Boolean): RecordList
-        +toSqlSentence(): String
+        +toSqlSentence(): View[String]
     }
     class RecordKey {
         -value: Tuple2[TableName, RecordId]
