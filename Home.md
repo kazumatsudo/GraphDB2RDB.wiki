@@ -201,17 +201,17 @@ classDiagram
     class EdgeQuery {
         -g: GraphTraversalSource
         -config: Config
-        +countAll(): Long
-        +getInEdgeList(vertex: GraphVertex): Seq[GraphEdge] 
-        +getList(start: Int, count: Int): Seq[GraphEdge]
-        +getOutEdgeList(vertex: GraphVertex): Seq[GraphEdge]
+        +countAll(): Future[Long]
+        +getInEdgeList(vertex: GraphVertex): Future[Seq[GraphEdge]]
+        +getList(start: Int, count: Int): Future[Seq[GraphEdge]]
+        +getOutEdgeList(vertex: GraphVertex): Future[Seq[GraphEdge]]
     }
     class VertexQuery {
         -g: GraphTraversalSource
         -config: Config
-        +countAll(): Long
-        +getList(start: Int, count: Int): Seq[GraphVertex]
-        +getListByPropertyKey(label: String, key: String, value: Any): Seq[GraphVertex] 
+        +countAll(): Future[Long]
+        +getList(start: Int, count: Int): Future[Seq[GraphVertex]]
+        +getListByPropertyKey(label: String, key: String, value: Any): Future[Seq[GraphVertex]]
     }
 ```
 
@@ -223,21 +223,21 @@ classDiagram
         <<trait>>
         -g: GraphTraversalSource
         -config: Config
-        -executeWithExceptionHandling[T](function: => T): Option[T]
-        +execute(checkUnique: Boolean): Taple4[Option[TableList], Option[RecordList], Option[TableList], Option[RecordList]]
+        -foldLeft(value: View[Taple2[TableList, RecordList]], checkUnique: Boolean): Taple2[TableList, RecordList]
+        +execute(checkUnique: Boolean): Future[UsecaseResponse]
     }
     class ByExaustiveSearch {
         -g: GraphTraversalSource
         -config: Config
-        -executeWithExceptionHandling[T](function: => T): Option[T]
-        +execute(checkUnique: Boolean): Taple4[Option[TableList], Option[RecordList], Option[TableList], Option[RecordList]]
+        +execute(checkUnique: Boolean): Future[UsecaseResponse]
     }
     class UsingSpecificKeyList {
         -g: GraphTraversalSource
         -config: Config
         -value: UsingSpecificKeyListRequest
-        +execute(checkUnique: Boolean): Taple4[Option[TableList], Option[RecordList], Option[TableList], Option[RecordList]]
+        +execute(checkUnique: Boolean): Future[UsecaseResponse]
     }
+    class UsecaseResponse( verticesDdl: TableList, verticesDml: RecordList, edgesDdl: TableList, edgesDml: RecordList)
     class UsingSpecificKeyListRequest {
         +value: Seq[UsingSpecificKeyListRequestLabel]
     }
