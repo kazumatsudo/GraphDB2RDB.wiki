@@ -21,25 +21,28 @@ sbt test
 /
 ├ docker-compose.yml                    ... GraphDB for development
 └ src/
-  └ main/
-    ├ resources/
-    │ ├ conf/                           ... access settings to GraphDB
-    │ ├ application.conf                ... environment variables
-    │ ├ using_key_list_file.json        ... use when analysis method is "using_specific_key_list"
-    │ └ using_key_list_file_schema.json ...   schema for the above
+  ├ main/
+  │ ├ resources/
+  │ │ ├ conf/                           ... access settings to GraphDB
+  │ │ ├ application.conf                ... environment variables
+  │ │ ├ using_key_list_file.json        ... use when analysis method is "using_specific_key_list"
+  │ │ └ using_key_list_file_schema.json ...   schema for the above
+  │ └ scala/
+  │     ├ Main.scala                    ... Entrypoint
+  │     ├ domain/
+  │     │ ├ graph/                      ... result of loading GraphDB
+  │     │ └ table/                      ... case classes for conversion SQL
+  │     │     ├ ddl/                    ... case classes for conversion DDL
+  │     │     └ dml/                    ... case classes for conversion DML
+  │     ├ infrastructure/               ... get vertices/edges from GraphDB
+  │     ├ usecase/                      ... some methods to convert SQL from GraphDB
+  │     └ utils/                        ... utility classes 
+  │         ├ EdgeUtility.scala         ...   for Edges
+  │         ├ FileUtility.scala         ...   to output SQL
+  │         └ VertextUtility.scala      ...   for Vertices
+  └ test/
     └ scala/
-        ├ Main.scala                    ... Entrypoint
-        ├ domain/
-        │ ├ graph/                      ... result of loading GraphDB
-        │ └ table/                      ... case classes for conversion SQL
-        │     ├ ddl/                    ... case classes for conversion DDL
-        │     └ dml/                    ... case classes for conversion DML
-        ├ infrastructure/               ... get vertices/edges from GraphDB
-        ├ usecase/                      ... some methods to convert SQL from GraphDB
-        └ utils/                        ... utility classes 
-            ├ EdgeUtility.scala         ...   for Edges
-            ├ FileUtility.scala         ...   to output SQL
-            └ VertextUtility.scala      ...   for Vertices
+      └ GenerateTestData.scala          ... generate test data for develop
 ```
 
 ## Class Diagram
@@ -253,11 +256,13 @@ classDiagram
 ```mermaid
 classDiagram
     class FileUtility {
-        +outputSql(filename: String, sqlSentence: String): Unit
         +readJson(filePath: String): Try[String]
+        +writeJson(filePath: String, jsonString: String): Unit
+        +writeSql(filename: String, sqlSentence: String): Unit
     }
     class JsonUtility {
-        +parseForUsingSpecificKeyListRequest(jsonString: String): Try[UsingSpecificKeyListRequest]
+        +readForUsingSpecificKeyListRequest(jsonString: String): Try[UsingSpecificKeyListRequest]
+        +writeForUsingSpecificKeyListRequest(request: UsingSpecificKeyListRequest): String
     }
 ```
 
