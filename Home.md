@@ -55,6 +55,7 @@ sbt test
 classDiagram
     class GraphEdge {
         -value: Edge
+        -config: Config
         -tableName: TableName
         -columnNamePrefixProperty: String
         -columnNamePrefixLabel: String
@@ -65,6 +66,7 @@ classDiagram
 
     class GraphVertex {
         -value: Vertex
+        -config: Config
         -tableName: TableName
         -columnNamePrefixProperty: String
         -columnNamePrefixLabel: String
@@ -198,6 +200,7 @@ classDiagram
 classDiagram
     class EdgeQuery {
         -g: GraphTraversalSource
+        -config: Config
         +countAll(): Long
         +getInEdgeList(vertex: GraphVertex): Seq[GraphEdge] 
         +getList(start: Int, count: Int): Seq[GraphEdge]
@@ -205,6 +208,7 @@ classDiagram
     }
     class VertexQuery {
         -g: GraphTraversalSource
+        -config: Config
         +countAll(): Long
         +getList(start: Int, count: Int): Seq[GraphVertex]
         +getListByPropertyKey(label: String, key: String, value: Any): Seq[GraphVertex] 
@@ -218,16 +222,19 @@ classDiagram
     class UsecaseBase {
         <<trait>>
         -g: GraphTraversalSource
+        -config: Config
         -executeWithExceptionHandling[T](function: => T): Option[T]
         +execute(checkUnique: Boolean): Taple4[Option[TableList], Option[RecordList], Option[TableList], Option[RecordList]]
     }
     class ByExaustiveSearch {
         -g: GraphTraversalSource
+        -config: Config
         -executeWithExceptionHandling[T](function: => T): Option[T]
         +execute(checkUnique: Boolean): Taple4[Option[TableList], Option[RecordList], Option[TableList], Option[RecordList]]
     }
     class UsingSpecificKeyList {
         -g: GraphTraversalSource
+        -config: Config
         -value: UsingSpecificKeyListRequest
         +execute(checkUnique: Boolean): Taple4[Option[TableList], Option[RecordList], Option[TableList], Option[RecordList]]
     }
@@ -257,8 +264,8 @@ classDiagram
 classDiagram
     class FileUtility {
         +readJson(filePath: String): Try[String]
-        +writeJson(filePath: String, jsonString: String): Unit
-        +writeSql(filename: String, sqlSentence: String): Unit
+        +writeJson(directoryPath: String, filename: String, jsonString: String): Unit
+        +writeSql(directoryPath: String, filename: String, sqlSentence: String): Unit
     }
     class JsonUtility {
         +readForUsingSpecificKeyListRequest(jsonString: String): Try[UsingSpecificKeyListRequest]
