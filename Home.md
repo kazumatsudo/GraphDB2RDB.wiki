@@ -237,7 +237,12 @@ classDiagram
         -value: UsingSpecificKeyListRequest
         +execute(checkUnique: Boolean): Future[UsecaseResponse]
     }
-    class UsecaseResponse( verticesDdl: TableList, verticesDml: RecordList, edgesDdl: TableList, edgesDml: RecordList)
+    class UsecaseResponse {
+        +verticesDdl: TableList,
+        +verticesDml: RecordList,
+        +edgesDdl: TableList,
+        +edgesDml: RecordList
+    }
     class UsingSpecificKeyListRequest {
         +value: Seq[UsingSpecificKeyListRequestLabel]
     }
@@ -253,6 +258,10 @@ classDiagram
     UsingSpecificKeyListRequest "1" --* "1" UsingSpecificKeyList
     UsingSpecificKeyListRequestLabel "*" --* "1" UsingSpecificKeyListRequest
     UsingSpecificKeyListRequestKey "*" --* "1" UsingSpecificKeyListRequestLabel
+
+    UsecaseResponse "1" --* "1" UsecaseBase
+    UsecaseResponse "1" --* "1" ByExaustiveSearch
+    UsecaseResponse "1" --* "1" UsingSpecificKeyList
 
     ByExaustiveSearch ..|> UsecaseBase
     UsingSpecificKeyList ..|> UsecaseBase
