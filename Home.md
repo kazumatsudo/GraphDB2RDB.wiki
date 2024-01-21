@@ -9,10 +9,25 @@
 3. If you would like, please list your account in the Contributors field of README.md.
 4. After the author submits an approve, the pull request is merged at the author's discretion.
 
+### Environment setup
+
+1. check out GraphDB2RDB repository
+    ```shell
+    % gh repo clone kazumatsudo/GraphDB2RDB
+    ```
+2. launch your GraphDB Server
+    ```shell
+    % docker compose up -d
+    ```
+3. store test data
+    ```shell
+    % sbt "runMain GenerateTestData"
+    ```
+
 ### Test
 
 ```shell
-sbt test
+% sbt test
 ```
 
 ## Directory Structure
