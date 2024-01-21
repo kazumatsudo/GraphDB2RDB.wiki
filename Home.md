@@ -70,6 +70,12 @@
 classDiagram
     class GraphEdge {
         -value: Edge
+        -inVertex: Vertex
+        -inVertexId: AnyRef
+        -inVertexLabel: String
+        -outVertex: Vertex
+        -outVertexId: AnyRef
+        -outVertexLabel: String
         -config: Config
         -tableName: TableName
         -columnNamePrefixProperty: String
