@@ -299,11 +299,30 @@ classDiagram
 
 ## Sequence Diagram
 
+### ByExaustiveSearch
+
 ```mermaid
 sequenceDiagram
-    Main->>(Vertex|Edge)Query: try to get vertices / edges
-    (Vertex|Edge)Query->>Main: return vertices / edges
-    Main->>Graph(Vertex|Edge): try to convert DDL and DML from vertices / edges
-    Graph(Vertex|Edge)->>Main: return analysis result for conversion to SQL
+    Main->>ByExaustiveSearch: execute ByExaustiveSearch usecase
+    ByExaustiveSearch->>(Vertex|Edge)Query: get all vertices / edges
+    (Vertex|Edge)Query->>ByExaustiveSearch: return all vertices / edges
+    ByExaustiveSearch->>Graph(Vertex|Edge): analyze vertices / edges to convert DDL and DML
+    Graph(Vertex|Edge)->>ByExaustiveSearch: return analysis result
+    ByExaustiveSearch->>Main: return analysis result
+    Main->>FileUtility: try to output SQL
+```
+
+### UsingSpecificKeyList
+
+```mermaid
+sequenceDiagram
+    Main->>UsingSpecificKeyList: execute UsingSpecificKeyList usecase
+    UsingSpecificKeyList->>VertexQuery: get specific vertices
+    VertexQuery->>UsingSpecificKeyList: return vertices
+    UsingSpecificKeyList->>EdgeQuery: get in edges and out edges from got vertices
+    EdgeQuery->>UsingSpecificKeyList: return in edges and out edges
+    UsingSpecificKeyList->>Graph(Vertex|Edge): analyze vertices / edges to convert DDL and DML
+    Graph(Vertex|Edge)->>UsingSpecificKeyList: return analysis result
+    UsingSpecificKeyList->>Main: return analysis result
     Main->>FileUtility: try to output SQL
 ```
