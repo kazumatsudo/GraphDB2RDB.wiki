@@ -156,6 +156,10 @@ classDiagram
         +length: ColumnLength
         +toSqlSentence(): String
     }
+    class ColumnTypeDate {
+        -length: ColumnLength
+        +toSqlSentence(): String
+    }
     class ColumnTypeCharacter {
         -value: ColumnLength
         +toSqlSentence(): String
@@ -188,6 +192,7 @@ classDiagram
     ColumnTypeFloat ..|> ColumnType
     ColumnTypeDouble ..|> ColumnType
     ColumnTypeUUID ..|> ColumnType
+    ColumnTypeDate ..|> ColumnType
     ColumnTypeCharacter ..|> ColumnType
     ColumnTypeString ..|> ColumnType
     ColumnTypeUnknown ..|> ColumnType
