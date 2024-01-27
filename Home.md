@@ -51,10 +51,7 @@
   │     │     └ dml/                    ... case classes for conversion DML
   │     ├ infrastructure/               ... get vertices/edges from GraphDB
   │     ├ usecase/                      ... some methods to convert SQL from GraphDB
-  │     └ utils/                        ... utility classes 
-  │         ├ EdgeUtility.scala         ...   for Edges
-  │         ├ FileUtility.scala         ...   to output SQL
-  │         └ VertextUtility.scala      ...   for Vertices
+  │     └ utils/                        ... utility classes
   └ test/
     └ scala/
       └ GenerateTestData.scala          ... generate test data for develop
@@ -68,6 +65,12 @@
 
 ```mermaid
 classDiagram
+    class GraphElement {
+        <<trait>>
+        +toDdl(): TableList
+        +toDml(): RecordList
+    }
+
     class GraphEdge {
         -value: Edge
         -inVertex: Vertex
@@ -95,6 +98,9 @@ classDiagram
         +toDdl(): TableList
         +toDml(): RecordList
     }
+
+    GraphEdge ..|> GraphElement
+    GraphVertex ..|> GraphElement
 ```
 
 #### table
@@ -249,7 +255,8 @@ classDiagram
         <<trait>>
         -g: GraphTraversalSource
         -config: Config
-        -foldLeft(value: View[Taple2[TableList, RecordList]], checkUnique: Boolean): Taple2[TableList, RecordList]
+        -toDdl(value: View[GraphElement]): Future[TableList]
+        -toDml(value: View[GraphElement], checkUnique: Boolean): Future[RecordList]
         +execute(checkUnique: Boolean): Future[UsecaseResponse]
     }
     class ByExaustiveSearch {
