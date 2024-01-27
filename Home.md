@@ -131,7 +131,7 @@ classDiagram
         +toSqlSentence(): String
     }
     class ColumnTypeBoolean {
-        -length: ColumnLength
+        +length: ColumnLength
         +toSqlSentence(): String
     }
     class ColumnTypeByte {
@@ -179,8 +179,9 @@ classDiagram
     }
     class ColumnLength {
         -value: Int
+        -thresholdText: Int
         +max(target: ColumnLength): ColumnLength
-        +max(target: Int): ColumnLength
+        +needToUseMediumText: Boolean
         +toSqlSentence(): String
     }
 
