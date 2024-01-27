@@ -218,6 +218,7 @@ classDiagram
     class RecordValue {
         -value: Map[String, Any]
         +toSqlSentence(): (String, String)
+        +to(value: Any, callbackBoolean: Boolean => T, callbackByte: Byte => T, callbackShort: Short => T, callbackInt: Int => T, callbackLong: Long => T, callbackFloat: Float => T, callbackDouble: Double => T, callbackUuid: UUID => T, callbackDate: Instant => T, callbackChar: Char => T, callbackString: String => T, callbackRelationIdentifier: RelationIdentifier => T, callbackUnknown: Any => T): T
     }
 
     RecordKey "*" --* "1" RecordList
