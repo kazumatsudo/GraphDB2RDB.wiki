@@ -48,6 +48,7 @@
   │     │ ├ graph/                      ... result of loading GraphDB
   │     │ └ table/                      ... case classes for conversion SQL
   │     │     ├ ddl/                    ... case classes for conversion DDL
+  │     │     │ └ attribute/            ...   DDL attributes (ex. Primary key)
   │     │     └ dml/                    ... case classes for conversion DML
   │     ├ infrastructure/               ... get vertices/edges from GraphDB
   │     ├ usecase/                      ... some methods to convert SQL from GraphDB
@@ -108,7 +109,7 @@ classDiagram
 ```mermaid
 classDiagram
     class TableList {
-        -value: Map[TableName, ColumnList]
+        -value: Map[TableName, Taple2[ColumnList, TableAttributes]]
         +merge(target: TableList): TableList
         +toSqlSentence(): View[String]
     }
@@ -116,10 +117,22 @@ classDiagram
         -value: String
         +toSqlSentence(): String
     }
+    class TableAttributes {
+        -primaryKey: PrimaryKey
+        +merge(target: TableAttributes): TableAttributes
+        +toSqlSentenceSeq(): Seq[String]
+    }
+
+    class PrimaryKey {
+        -value: Set[ColumnName]
+        +merge(target: PrimaryKey): PrimaryKey
+        +toSqlSentence(): String
+    }
+
     class ColumnList {
         -value: Map[ColumnName, ColumnType]
         +merge(target: ColumnList): ColumnList
-        +toSqlSentence(): String
+        +toSqlSentenceSeq(): Seq[String]
     }
     class ColumnName {
         -value: String
@@ -186,6 +199,10 @@ classDiagram
     }
 
     TableName "1" --* "1" TableList
+    
+    TableAttributes "*" --* "1" TableList
+    PrimaryKey "1" --* "1" TableAttributes
+
     ColumnList "*" --* "1" TableList
     ColumnName "1" --* "1" ColumnList
     ColumnType "1" --* "1" ColumnList
