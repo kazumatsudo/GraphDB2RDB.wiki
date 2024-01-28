@@ -110,7 +110,7 @@ classDiagram
 classDiagram
     class TableList {
         -value: Map[TableName, Taple2[ColumnList, TableAttributes]]
-        +merge(target: TableList): TableList
+        +merge(target: TableList, checkUnique: Boolean): TableList
         +toSqlSentence(): View[String]
     }
     class TableName {
@@ -119,8 +119,9 @@ classDiagram
     }
     class TableAttributes {
         -primaryKey: PrimaryKey
-        +merge(target: TableAttributes): TableAttributes
-        +toSqlSentenceSeq(): Seq[String]
+        -uniqueIndex: UniqueIndex
+        +merge(target: TableAttributes, checkUnique: Boolean): TableAttributes
+        +toSqlSentenceSeq(): View[String]
     }
 
     class PrimaryKey {
@@ -128,11 +129,20 @@ classDiagram
         +merge(target: PrimaryKey): PrimaryKey
         +toSqlSentence(): String
     }
+    class UniqueIndex {
+        -value: Map[UniqueIndexName, Set[ColumnName]]
+        +merge(target: UniqueIndex, checkUnique: Boolean): UniqueIndex
+        +toSqlSentenceView: View[String]
+    }
+    class UniqueIndexName {
+        -value: String
+        +toSqlSentence: String
+    }
 
     class ColumnList {
         -value: Map[ColumnName, ColumnType]
         +merge(target: ColumnList): ColumnList
-        +toSqlSentenceSeq(): Seq[String]
+        +toSqlSentenceView(): View[String]
     }
     class ColumnName {
         -value: String
@@ -202,6 +212,8 @@ classDiagram
     
     TableAttributes "*" --* "1" TableList
     PrimaryKey "1" --* "1" TableAttributes
+    UniqueIndex "*" --* "1" TableAttributes
+    UniqueIndexName "1" --* "1" UniqueIndex
 
     ColumnList "*" --* "1" TableList
     ColumnName "1" --* "1" ColumnList
@@ -274,7 +286,7 @@ classDiagram
         <<trait>>
         -g: GraphTraversalSource
         -config: Config
-        -toDdl(value: View[GraphElement]): Future[TableList]
+        -toDdl(value: View[GraphElement], checkUnique: Boolean): Future[TableList]
         -toDml(value: View[GraphElement], checkUnique: Boolean): Future[RecordList]
         +execute(checkUnique: Boolean): Future[UsecaseResponse]
     }
