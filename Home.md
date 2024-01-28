@@ -129,6 +129,11 @@ classDiagram
         +merge(target: PrimaryKey): PrimaryKey
         +toSqlSentence(): String
     }
+    class ForeignKey {
+        -value: Map[ColumnName, Taple2[TableName, ColumnName]]
+        +merge(target: ForeignKey, checkUnique: Boolean): ForeignKey
+        +toSqlSentenceView: View[String]
+    }
     class UniqueIndex {
         -value: Map[UniqueIndexName, Set[ColumnName]]
         +merge(target: UniqueIndex, checkUnique: Boolean): UniqueIndex
@@ -212,6 +217,7 @@ classDiagram
     
     TableAttributes "*" --* "1" TableList
     PrimaryKey "1" --* "1" TableAttributes
+    ForeignKey "*" --* "1" TableAttributes
     UniqueIndex "*" --* "1" TableAttributes
     UniqueIndexName "1" --* "1" UniqueIndex
 
