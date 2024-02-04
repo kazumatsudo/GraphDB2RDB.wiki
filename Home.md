@@ -279,8 +279,10 @@ classDiagram
         -g: GraphTraversalSource
         -config: Config
         +countAll(): Future[Long]
+        +getInVertexList(edge: GraphEdge): Future[Seq[GraphVertex]]
         +getList(start: Int, count: Int): Future[Seq[GraphVertex]]
         +getListByPropertyKey(label: String, key: String, value: Any): Future[Seq[GraphVertex]]
+        +getOutVertexList(edge: GraphEdge): Future[Seq[GraphVertex]]
     }
 ```
 
