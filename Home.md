@@ -374,10 +374,14 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     Main->>UsingSpecificKeyList: execute UsingSpecificKeyList usecase
-    UsingSpecificKeyList->>VertexQuery: get specific vertices
-    VertexQuery->>UsingSpecificKeyList: return vertices
-    UsingSpecificKeyList->>EdgeQuery: get in edges and out edges from got vertices
-    EdgeQuery->>UsingSpecificKeyList: return in edges and out edges
+
+    loop get connected vertices/edges
+        UsingSpecificKeyList->>VertexQuery: get specific vertices
+        VertexQuery->>UsingSpecificKeyList: return vertices
+        UsingSpecificKeyList->>EdgeQuery: get in edges and out edges from got vertices
+        EdgeQuery->>UsingSpecificKeyList: return in edges and out edges
+    end
+
     UsingSpecificKeyList->>Graph(Vertex|Edge): analyze vertices / edges to convert DDL and DML
     Graph(Vertex|Edge)->>UsingSpecificKeyList: return analysis result
     UsingSpecificKeyList->>Main: return analysis result
